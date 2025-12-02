@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Username Report</h1>
+
+{% if username %}
+    <p>You entered: <strong>{{ username }}</strong></p>
+
+    <h3>Requirements:</h3>
+    <ul>
+        <li>
+            Contains a lowercase letter:
+            {% if has_lowercase %}
+                <span class="success">PASS</span>
+            {% else %}
+                <span class="fail">FAIL</span>
+            {% endif %}
+        </li>
+        <li>
+            Contains an uppercase letter:
+            {% if has_uppercase %}
+                <span class="success">PASS</span>
+            {% else %}
+                <span class="fail">FAIL</span>
+            {% endif %}
+        </li>
+        <li>
+            Ends with a number:
+            {% if ends_with_number %}
+                <span class="success">PASS</span>
+            {% else %}
+                <span class="fail">FAIL</span>
+            {% endif %}
+        </li>
+    </ul>
+
+    {% if passed %}
+        <p class="success">Overall Result: Your username meets all requirements!</p>
+    {% else %}
+        <p class="fail">Overall Result: Your username does <strong>not</strong> meet all requirements.</p>
+    {% endif %}
+{% else %}
+    <p class="fail">No username was provided. Please go back to the home page and try again.</p>
+{% endif %}
+{% endblock %}

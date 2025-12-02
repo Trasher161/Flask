@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Username Requirement Check</h1>
+<p>Enter a username that meets all three requirements:</p>
+<ol>
+    <li>Must contain at least one lowercase letter</li>
+    <li>Must contain at least one uppercase letter</li>
+    <li>Must end in a number</li>
+</ol>
+
+<form action="{{ url_for('report') }}" method="get">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+    <button type="submit">Check Username</button>
+</form>
+{% endblock %}
